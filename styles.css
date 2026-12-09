@@ -137,7 +137,7 @@ input, textarea { font-family: inherit; }
 
 /* ==================== HEADER (Glassmorphism Moksha) ==================== */
 header {
-    padding: 20px 0;
+    padding: 12px 0;
     background: rgba(255, 255, 255, 0.75);
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
@@ -157,7 +157,7 @@ header {
 .logo {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.75rem;
     line-height: 1;
     font-family: var(--font-title);
     font-size: 1.5rem;
@@ -168,9 +168,8 @@ header {
 }
 
 .logo-img {
-    height: 1.35em;
+    height: 56px;
     width: auto;
-    max-height: 40px;
     flex-shrink: 0;
     object-fit: contain;
     display: block;
@@ -247,7 +246,44 @@ header {
     border: none;
     font-size: 1.5rem;
     cursor: pointer;
+    color: var(--text-main);
 }
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Botón modo oscuro / claro */
+.theme-toggle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.05);
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.theme-toggle:hover {
+    background: rgba(255, 125, 171, 0.18);
+    transform: rotate(15deg);
+}
+
+.theme-toggle:focus-visible,
+.cart-btn:focus-visible,
+.logo:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 8px;
+}
+
+.theme-toggle .icon-sun { display: none; }
+[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
 /* ==================== HERO (Video Moksha) ==================== */
 .hero {
@@ -523,6 +559,16 @@ header {
     color: var(--text-main);
 }
 
+.product-description-pill {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+    background: rgba(255, 125, 171, 0.08);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+}
+
 .product-price {
     color: var(--text-main);
     font-size: 1.2rem;
@@ -745,6 +791,13 @@ header {
     box-shadow: 0 4px 10px rgba(0,0,0,0.05);
 }
 
+.contact-text a {
+    color: var(--accent);
+    font-weight: 500;
+}
+
+.contact-text a:hover { text-decoration: underline; }
+
 .contact-text strong {
     display: block;
     color: var(--text-main);
@@ -764,6 +817,18 @@ header {
     font-family: var(--font-title);
     font-size: 1.5rem;
     margin-bottom: 10px;
+}
+
+.instagram-icon {
+    color: white;
+    font-size: 2.5rem;
+    margin-bottom: 5px;
+}
+
+.instagram-text {
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 10px;
+    font-size: 0.95rem;
 }
 
 .btn-instagram-white {
@@ -1062,6 +1127,18 @@ header {
     color: var(--accent);
 }
 
+.checkout-summary-box {
+    background: rgba(0, 0, 0, 0.03);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.checkout-summary-box h4 {
+    margin-bottom: 10px;
+    font-family: var(--font-title);
+}
+
 /* ==================== SUCCESS MODAL ==================== */
 .success-content {
     text-align: center;
@@ -1132,14 +1209,18 @@ footer {
     position: fixed;
     bottom: 30px;
     left: 50%;
-    transform: translateX(-50%) translateY(100px);
+    transform: translateX(-50%) translateY(calc(100% + 60px));
+    opacity: 0;
+    visibility: hidden;
+    width: max-content;
+    max-width: calc(100vw - 40px);
     background-color: var(--text-main);
     color: white;
     padding: 16px 30px;
     border-radius: 8px;
     box-shadow: var(--shadow-lg);
     z-index: 4000;
-    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s, visibility 0.3s;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -1148,6 +1229,8 @@ footer {
 
 .notification.show {
     transform: translateX(-50%) translateY(0);
+    opacity: 1;
+    visibility: visible;
 }
 
 .notification.success { background-color: var(--success); }
@@ -1180,8 +1263,9 @@ footer {
     .checkout-box { margin: 20px; padding: 30px; }
     .whatsapp-float { bottom: 20px; right: 20px; width: 50px; height: 50px; font-size: 1.6rem; }
     .light-glass-form { padding: 25px 20px; }
-    .logo { font-size: 1.25rem; }
-    .logo-img { max-height: 34px; }
+    .logo { font-size: 1rem; gap: 0.5rem; letter-spacing: 0.5px; }
+    .logo-img { height: 42px; }
+    .header-actions { gap: 10px; }
     .product-carousel-btn {
         width: 38px;
         height: 38px;
@@ -1200,3 +1284,129 @@ footer {
     }
 }
 
+@media (max-width: 359px) {
+    .logo-text { display: none; } /* en celulares muy chicos queda solo el dibujo */
+    .logo-img { height: 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+/* ==================== MODO OSCURO ==================== */
+[data-theme="dark"] {
+    color-scheme: dark;
+    --bg-color: #15111c;
+    --card-bg: #221c2b;
+    --text-main: #f1ecf6;
+    --text-muted: #b9afc6;
+    --border: #3a3145;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] body {
+    background-image: linear-gradient(rgba(21, 17, 28, 0.86), rgba(21, 17, 28, 0.86)), url("img/fondo-libros.png");
+}
+
+[data-theme="dark"] header {
+    background: rgba(26, 21, 34, 0.8);
+    border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+/* Logo en negativo: líneas claras para que se vean las estrellitas */
+[data-theme="dark"] .logo-img { filter: invert(1); }
+
+[data-theme="dark"] .theme-toggle { background: rgba(255, 255, 255, 0.08); }
+
+[data-theme="dark"] .section-heading-glass {
+    background: rgba(34, 28, 43, 0.78);
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .section-heading-glass .section-title,
+[data-theme="dark"] .section-heading-glass .section-subtitle {
+    text-shadow: none;
+}
+
+[data-theme="dark"] .section-heading-glass .section-subtitle { color: var(--text-muted); }
+
+[data-theme="dark"] .benefits { background-color: rgba(26, 21, 34, 0.85); }
+
+[data-theme="dark"] .benefit-card {
+    background-color: rgba(44, 35, 52, 0.8);
+    border-color: rgba(241, 180, 140, 0.4);
+}
+
+[data-theme="dark"] .product-card { box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); }
+
+[data-theme="dark"] .product-image,
+[data-theme="dark"] .cart-item img {
+    background: radial-gradient(circle at 20% 20%, #4a2e40, #3d3326);
+}
+
+[data-theme="dark"] .product-description-pill { background: rgba(255, 125, 171, 0.1); }
+
+[data-theme="dark"] .product-carousel-btn {
+    background: rgba(34, 28, 43, 0.92);
+    color: var(--text-main);
+}
+
+[data-theme="dark"] .product-carousel-btn:hover { background: #2e2638; }
+
+[data-theme="dark"] .light-glass-form {
+    background: rgba(34, 28, 43, 0.85);
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .contact-icon { background-color: #2e2638; }
+
+[data-theme="dark"] .form-group input,
+[data-theme="dark"] .form-group textarea {
+    background-color: rgba(21, 17, 28, 0.7);
+    border-color: var(--border);
+    color: var(--text-main);
+}
+
+[data-theme="dark"] .btn-outline {
+    background-color: transparent;
+    color: var(--text-main);
+    border-color: var(--text-main);
+}
+
+[data-theme="dark"] .btn-outline:hover {
+    background-color: var(--text-main);
+    color: var(--bg-color);
+}
+
+[data-theme="dark"] .cart-footer { background: #1b1623; }
+
+[data-theme="dark"] .qty-btn {
+    background: #3a3145;
+    color: var(--text-main);
+}
+
+[data-theme="dark"] .checkout-summary-box { background: rgba(255, 255, 255, 0.04); }
+
+[data-theme="dark"] footer {
+    background-color: rgba(26, 21, 34, 0.92);
+    border-top-color: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="dark"] .notification {
+    background-color: #2e2638;
+    color: var(--text-main);
+}
+
+[data-theme="dark"] .notification.success,
+[data-theme="dark"] .notification.error { color: white; }
+
+@media (max-width: 768px) {
+    [data-theme="dark"] .nav-menu { background: rgba(26, 21, 34, 0.97); }
+}
+
+/* Que el header fijo no tape los títulos al navegar con el menú */
+section[id] { scroll-margin-top: 80px; }

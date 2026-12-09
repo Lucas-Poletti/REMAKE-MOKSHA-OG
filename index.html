@@ -5,7 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Moksha Libretas - Cuadernos y libretas personalizadas con fondos, tipografías y detalles que te representen.">
     <title>Moksha Libretas | Inicio</title>
+    <meta name="theme-color" content="#fdfbff" id="metaThemeColor">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link rel="apple-touch-icon" href="img/logo-icon.png">
+
+    <!-- Vista previa al compartir el link (WhatsApp, Instagram, Facebook) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Moksha Libretas">
+    <meta property="og:description" content="Libretas y agendas personalizadas, hechas a medida y con amor.">
+    <meta property="og:image" content="https://lucas-poletti.github.io/REMAKE-MOKSHA-OG/img/modelo-1.png">
+    <meta property="og:url" content="https://lucas-poletti.github.io/REMAKE-MOKSHA-OG/">
+
+    <!-- Aplica el tema guardado antes de pintar la página (evita el "flash" blanco) -->
+    <script>
+        (function () {
+            var t = null;
+            try { t = localStorage.getItem('mokshaTheme'); } catch (e) {}
+            if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', t);
+        })();
+    </script>
     
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
     
     <link rel="stylesheet" href="styles.css">
@@ -16,8 +38,8 @@
     <header>
         <div class="container nav-wrapper">
             <div class="logo" onclick="scrollToSection('hero')" role="button" tabindex="0" aria-label="Moksha Libretas, ir al inicio">
-                <img src="img/logo.png" alt="" class="logo-img" width="32" height="32">
-                MOKSHA LIBRETAS
+                <img src="img/logo-icon.png" alt="" class="logo-img" width="256" height="165">
+                <span class="logo-text">MOKSHA LIBRETAS</span>
             </div>
             <nav>
                 <ul class="nav-menu" id="navMenu">
@@ -26,7 +48,11 @@
                     <li><a href="#contacto" onclick="scrollToSection('contacto')">Contacto</a></li>
                 </ul>
             </nav>
-            <div style="display: flex; align-items: center; gap: 15px;">
+            <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Cambiar a modo oscuro" title="Modo oscuro / claro">
+                    <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                </button>
                 <button class="cart-btn" onclick="toggleCart()" aria-label="Ver carrito">
                     🛒
                     <span class="cart-count" id="cartCount">0</span>
@@ -37,7 +63,7 @@
     </header>
 
     <section class="hero" id="hero">
-        <video autoplay muted loop playsinline class="hero-video">
+        <video autoplay muted loop playsinline preload="metadata" poster="img/fondo-libros.png" class="hero-video">
             <source src="media/moksha-libretas-intro.mp4" type="video/mp4">
         </video>
         <div class="hero-overlay"></div>
@@ -76,10 +102,10 @@
         <div class="container">
             <div class="section-heading-glass">
                 <h2 class="section-title">Nuestros Modelos</h2>
-                <p class="section-subtitle">¡Tu libreta, a tu manera! 📓✨
-                        Nuestras libretas vienen con 50 hojas listas para tus mejores ideas.
-                        Bonus: Incluyen almanaque 2026 y 2027. 📅
-                        Lo mejor: ¡Personalizá el interior! Elegí entre hojas lisas, rayadas, cuadriculadas o punteadas (¡y combinalas como quieras!) sin costo extra. 🎨</p>
+                <p class="section-subtitle">¡Tu libreta, a tu manera! 📓✨<br>
+                        Nuestras libretas vienen con 50 hojas listas para tus mejores ideas.<br>
+                        <strong>Bonus:</strong> incluyen almanaque 2026 y 2027. 📅<br>
+                        <strong>Lo mejor:</strong> ¡personalizá el interior! Elegí entre hojas lisas, rayadas, cuadriculadas o punteadas (¡y combinalas como quieras!) sin costo extra. 🎨</p>
             </div>
             <div class="products-grid" id="productsGrid">
                 </div>
@@ -102,14 +128,14 @@
                             <div class="contact-icon">📧</div>
                             <div class="contact-text">
                                 <strong>Email</strong>
-                                <span>mokshalibretas@gmail.com</span>
+                                <a href="mailto:mokshalibretas@gmail.com">mokshalibretas@gmail.com</a>
                             </div>
                         </div>
 
                         <div class="instagram-banner">
-                            <div class="benefit-icon" style="color: white; font-size: 2.5rem; margin-bottom: 5px;">📸</div>
+                            <div class="benefit-icon instagram-icon">📸</div>
                             <h4>¡Sumate a nuestra comunidad!</h4>
-                            <p style="color: rgba(255,255,255,0.9); margin-bottom: 10px; font-size: 0.95rem;">Seguinos en Instagram para ver nuevos modelos y novedades.</p>
+                            <p class="instagram-text">Seguinos en Instagram para ver nuevos modelos y novedades.</p>
                             <a href="https://www.instagram.com/mokshalibretas" target="_blank" rel="noopener noreferrer" class="btn-instagram-white">
                                 Ir a @moksha.libretas
                             </a>
@@ -120,18 +146,18 @@
                         <form id="contactForm" onsubmit="handleContact(event)">
                             <div class="form-group" id="contactNameGroup">
                                 <label for="contactName">Nombre</label>
-                                <input type="text" id="contactName" placeholder="Tu nombre">
-                                <span class="form-error">Por favor ingresa tu nombre</span>
+                                <input type="text" id="contactName" placeholder="Tu nombre" autocomplete="name">
+                                <span class="form-error">Por favor ingresá tu nombre</span>
                             </div>
                             <div class="form-group" id="contactEmailGroup">
                                 <label for="contactEmail">Email</label>
-                                <input type="email" id="contactEmail" placeholder="tu@email.com">
-                                <span class="form-error">Por favor ingresa un email válido</span>
+                                <input type="email" id="contactEmail" placeholder="tu@email.com" autocomplete="email">
+                                <span class="form-error">Por favor ingresá un email válido</span>
                             </div>
                             <div class="form-group" id="contactMessageGroup">
                                 <label for="contactMessage">Mensaje</label>
                                 <textarea id="contactMessage" placeholder="¿Cómo podemos ayudarte?"></textarea>
-                                <span class="form-error">Por favor ingresa tu mensaje</span>
+                                <span class="form-error">Por favor ingresá tu mensaje</span>
                             </div>
                             <button type="submit" class="btn btn-primary" style="width: 100%;">ENVIAR MENSAJE</button>
                         </form>
@@ -143,7 +169,7 @@
 
     <footer>
         <div class="container">
-            <p>© 2026 Moksha Libretas. Todos los derechos reservados.</p>
+            <p>© <span id="footerYear">2026</span> Moksha Libretas. Todos los derechos reservados.</p>
         </div>
     </footer>
 
@@ -174,11 +200,11 @@
             <form id="checkoutForm" onsubmit="processCheckout(event)">
                 <div class="form-group" id="checkoutNameGroup">
                     <label for="checkoutName">Nombre Completo *</label>
-                    <input type="text" id="checkoutName" placeholder="Tu nombre">
-                    <span class="form-error">Por favor ingresa tu nombre</span>
+                    <input type="text" id="checkoutName" placeholder="Tu nombre" autocomplete="name">
+                    <span class="form-error">Por favor ingresá tu nombre</span>
                 </div>
-                <div style="background: rgba(0,0,0,0.03); padding: 15px; border-radius: 8px; margin-bottom: 20px;">
-                    <h4 style="margin-bottom: 10px; font-family: var(--font-title);">Resumen</h4>
+                <div class="checkout-summary-box">
+                    <h4>Resumen</h4>
                     <div id="checkoutSummary"></div>
                 </div>
                 <button type="submit" class="checkout-btn">Enviar pedido al WhatsApp</button>
@@ -191,7 +217,7 @@
             <div class="success-content">
                 <div class="success-icon">✓</div>
                 <h2>¡Redirigiendo a WhatsApp!</h2>
-                <p>Tu carrito ha sido preparado para enviarlo directamente a nuestro chat.</p>
+                <p>Tu pedido ya está listo en el chat. Solo tenés que tocar "Enviar" en WhatsApp.</p>
                 <button class="btn btn-outline" style="margin-top: 20px;" onclick="closeSuccess()">Volver al inicio</button>
             </div>
         </div>
@@ -200,7 +226,7 @@
     <a href="https://wa.me/541137831185?text=Hola!%20Vengo%20de%20la%20página%20web%20y%20quiero%20hacer%20una%20consulta." 
        class="whatsapp-float" 
        target="_blank" 
-       rel="noopener"
+       rel="noopener noreferrer"
        aria-label="Contactanos por WhatsApp">
         <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" viewBox="0 0 16 16">
           <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c-.003 1.396.366 2.76 1.062 3.966L.004 16l4.237-1.112a7.85 7.85 0 0 0 3.753.954h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.004-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/>
